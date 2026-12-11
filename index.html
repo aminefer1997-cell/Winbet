@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a38">
+<title>Winbet | Demo</title>
+<style>
+:root{--bg:#071426;--panel:#102542;--panel2:#0b1d35;--blue:#1677ff;--cyan:#26c6da;--text:#f4f8ff;--muted:#9eb1ca;--line:#24415f;--green:#22c58b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061326,#0b2343 55%,#071426);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#07172bea;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:.3px}.logo span{color:#39a0ff}
+.pill{border:1px solid #315477;border-radius:24px;padding:8px 12px;color:#c9dcf4;font-size:13px}
+button{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:700;padding:10px 15px;cursor:pointer}
+button.secondary{background:#183858;border:1px solid #315477}
+.wrap{max-width:1120px;margin:auto;padding:18px}
+.notice{background:#102e50;border:1px solid #28618d;border-radius:12px;padding:11px 14px;color:#d7eaff;font-size:13px;line-height:1.7;margin-bottom:17px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-bottom:18px}
+.hero-main{background:radial-gradient(circle at 10% 15%,#1c68bd,#10365f 48%,#10233e);border:1px solid #2a5c8a;border-radius:18px;padding:25px;min-height:175px}
+.hero-main h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}.hero-main p{color:#d1e5fb;margin:0 0 17px}
+.wallet{background:linear-gradient(145deg,#122e4e,#0c2038);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.small{color:var(--muted);font-size:13px}.balance{font-size:30px;font-weight:850;margin:5px 0 12px}.balance em{font-size:13px;color:#a9c7e9;font-style:normal}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font-size:19px;margin:0}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap;background:#102845;border:1px solid #244666;color:#c5d9ef;padding:8px 13px;border-radius:20px}.filter.active{background:#1765c3;color:white;border-color:#368dff}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.matches{display:grid;gap:11px}.match{background:linear-gradient(120deg,#102744,#0d2039);border:1px solid var(--line);border-radius:14px;padding:14px}
+.league{font-size:12px;color:#8fb6df;margin-bottom:12px;display:flex;justify-content:space-between}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.team{font-weight:750}.vs{font-size:12px;color:#7e9bb9}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.odd{background:#193858;border:1px solid #315579;border-radius:9px;padding:9px 5px;text-align:center;color:#dcecff}.odd b{display:block;color:#fff;font-size:16px;margin-top:3px}.odd:active{background:#1765c3}
+.side{background:#102542;border:1px solid var(--line);border-radius:15px;padding:15px;position:sticky;top:80px}.side h3{margin:0 0 12px}.empty{color:var(--muted);font-size:13px;line-height:1.7;padding:12px 0}.ticket-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;border-bottom:1px solid var(--line);padding:9px 0}.ticket-row button{padding:3px 8px;background:#5a2940}.stake{width:100%;padding:11px;border-radius:9px;border:1px solid #345779;background:#081a30;color:white;margin:10px 0}
+footer{text-align:center;color:#829bb8;font-size:12px;padding:28px 12px}
+dialog{border:1px solid #3b638a;border-radius:16px;background:#102542;color:white;max-width:420px;width:calc(100% - 30px);padding:22px}dialog::backdrop{background:#0009}dialog input{width:100%;padding:12px;margin:7px 0 13px;border-radius:8px;border:1px solid #345779;background:#071a30;color:white}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.side{position:static}.top{padding:11px 14px}.wrap{padding:14px}.hero-main{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">WIN<span>BET</span></div><div style="display:flex;align-items:center;gap:8px"><span class="pill">نسخة تجريبية</span><button onclick="document.getElementById('account').showModal()">دخول / حساب</button></div></div></header>
+<main class="wrap">
+<div class="notice">⚠️ هذه نسخة عرض تجريبية فقط. النقاط افتراضية ولا توجد رهانات مالية أو إيداعات أو سحوبات حقيقية.</div>
+<section class="hero">
+<div class="hero-main"><h1>عِش أجواء المنافسة</h1><p>تابع المباريات وجرب واجهة Winbet بنقاط افتراضية.</p><button onclick="document.getElementById('matches').scrollIntoView({behavior:'smooth'})">اكتشف المباريات</button></div>
+<div class="wallet"><div class="small">رصيدك التجريبي</div><div class="balance" id="balance">1,000 <em>نقطة</em></div><div class="small">رصيد افتراضي للتجربة فقط</div></div>
+</section>
+<div class="section-head"><h2>المباريات</h2><span class="small">جدول تجريبي</span></div>
+<div class="filters"><button class="filter active">الكل</button><button class="filter">كرة القدم</button><button class="filter">مباشر</button><button class="filter">اليوم</button></div>
+<div class="layout" id="matches">
+<div class="matches">
+<div class="match"><div class="league"><span>⚽ دوري تجريبي • كرة القدم</span><span>20:00</span></div><div class="teams"><div class="team">نسور قرطاج</div><div class="vs">ضد</div><div class="team">فرسان المتوسط</div></div><div class="odds"><button class="odd" onclick="addPick('نسور قرطاج يفوز',2.1)">1<b>2.10</b></button><button class="odd" onclick="addPick('تعادل',3.2)">X<b>3.20</b></button><button class="odd" onclick="addPick('فرسان المتوسط يفوز',2.8)">2<b>2.80</b></button></div></div>
+<div class="match"><div class="league"><span>⚽ كأس الأبطال التجريبية</span><span>21:30</span></div><div class="teams"><div class="team">النجم الأزرق</div><div class="vs">ضد</div><div class="team">شباب العاصمة</div></div><div class="odds"><button class="odd" onclick="addPick('النجم الأزرق يفوز',1.85)">1<b>1.85</b></button><button class="odd" onclick="addPick('تعادل',3.4)">X<b>3.40</b></button><button class="odd" onclick="addPick('شباب العاصمة يفوز',3.6)">2<b>3.60</b></button></div></div>
+<div class="match"><div class="league"><span>⚽ بطولة المدن الافتراضية</span><span>غداً 18:00</span></div><div class="teams"><div class="team">اتحاد الشمال</div><div class="vs">ضد</div><div class="team">أمل الجنوب</div></div><div class="odds"><button class="odd" onclick="addPick('اتحاد الشمال يفوز',2.3)">1<b>2.30</b></button><button class="odd" onclick="addPick('تعادل',2.9)">X<b>2.90</b></button><button class="odd" onclick="addPick('أمل الجنوب يفوز',2.65)">2<b>2.65</b></button></div></div>
+</div>
+<aside class="side"><h3>قسيمة تجريبية</h3><div id="ticket" class="empty">ما اخترت حتى نتيجة. اضغط على أحد الخيارات لإضافته للقسيمة.</div><div id="stakeArea" hidden><label class="small" for="stake">عدد النقاط الافتراضية</label><input class="stake" id="stake" type="number" min="1" max="1000" value="50"><div class="small" id="potential">العائد المحتمل: —</div><button style="width:100%;margin-top:12px" onclick="placeDemo()">جرّب القسيمة</button></div></aside>
+</div>
+</main>
+<footer>WINBET DEMO © 2026 — واجهة تجريبية غير مخصصة للمراهنة بأموال حقيقية.</footer>
+<dialog id="account"><form method="dialog"><h2>حساب تجريبي</h2><p class="small">لا حاجة إلى بيانات شخصية. أدخل اسماً مستعاراً للعرض فقط.</p><input id="nickname" placeholder="اسم مستعار"><button onclick="saveName()">متابعة</button> <button class="secondary">إغلاق</button></form></dialog>
+<script>
+let picks=[],balance=1000;
+function addPick(name,odd){picks=[{name,odd}];renderTicket()}
+function renderTicket(){let t=document.getElementById('ticket'),a=document.getElementById('stakeArea');if(!picks.length){t.textContent='ما اخترت حتى نتيجة.';a.hidden=true;return}t.innerHTML='';picks.forEach(p=>{let d=document.createElement('div');d.className='ticket-row';d.innerHTML='<span>'+p.name+'</span><b>'+p.odd.toFixed(2)+'</b>';t.appendChild(d)});a.hidden=false;document.getElementById('stake').max=balance;document.getElementById('stake').value=Math.min(50,balance);calc()}
+function calc(){let n=Number(document.getElementById('stake').value)||0;document.getElementById('potential').textContent='العائد المحتمل: '+(n*(picks[0]?.odd||0)).toFixed(0)+' نقطة'}
+document.getElementById('stake').addEventListener('input',calc);
+function placeDemo(){let n=Number(document.getElementById('stake').value);if(!Number.isInteger(n)||n<1||n>balance){alert('أدخل عدداً صحيحاً من النقاط ضمن رصيدك.');return}balance-=n;document.getElementById('balance').innerHTML=balance.toLocaleString('en-US')+' <em>نقطة</em>';picks=[];renderTicket();alert('تم تسجيل تجربة افتراضية. لم يتم دفع أو ربح أي أموال حقيقية.')}
+function saveName(){let n=document.getElementById('nickname').value.trim();if(n)document.querySelector('.top button').textContent=n}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+</script>
+</body></html>
